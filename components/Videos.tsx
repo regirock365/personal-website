@@ -149,6 +149,7 @@ const Videos: React.FC<Props> = ({ showGuidingLines }) => {
               key={video.url}
               href={video.url}
               target="_blank"
+              rel="noopener noreferrer"
               className="block gap-3 rounded-md p-2 transition hover:bg-gray-200 dark:hover:bg-slate-800 sm:flex sm:flex-row"
               style={{ gridTemplateColumns: "1fr 24rem" }}
             >

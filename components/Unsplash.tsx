@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import { Hand } from "styled-icons/heroicons-solid";
 import { Basic } from "unsplash-js/dist/methods/photos/types";
 import { classNames, shuffle } from "../lib/util";
@@ -10,7 +10,12 @@ interface Props {
 }
 
 const Unsplash: React.FC<Props> = ({ photos, showGuidingLines }) => {
-  const shuffledPhotos = useMemo(() => shuffle(photos), []);
+  // Render in the given order first (matches the server HTML), then shuffle
+  // on the client to avoid a hydration mismatch.
+  const [shuffledPhotos, setShuffledPhotos] = useState(photos);
+  useEffect(() => {
+    setShuffledPhotos(shuffle(photos));
+  }, [photos]);
 
   return (
     <section className="relative max-w-7xl py-3 pb-16 md:py-6 md:pb-16">
@@ -43,6 +48,7 @@ const Unsplash: React.FC<Props> = ({ photos, showGuidingLines }) => {
                   key={photo.id}
                   href={photo.links.html}
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="group relative shrink-0 snap-center overflow-x-hidden rounded-lg"
                 >
                   <img

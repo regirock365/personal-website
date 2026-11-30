@@ -59,11 +59,12 @@ const PersonalSites: React.FC<Props> = ({ showGuidingLines }) => {
           style={{ gridTemplateColumns: "repeat(2, minmax(300px, 1fr))" }}
         >
           {site_data.map((site) => (
-            <a
+            // A div with a "stretched" link instead of an <a> wrapping the
+            // card, so the Twitter link isn't an interactive element nested
+            // inside another link.
+            <div
               key={site.url}
-              href={site.url}
-              target="_blank"
-              className="flex items-center gap-9 rounded-md border-2 border-slate-300/25 p-2 transition hover:border-slate-300 hover:bg-gray-200 dark:hover:bg-slate-800 xl:gap-8"
+              className="relative flex items-center gap-9 rounded-md border-2 border-slate-300/25 p-2 transition hover:border-slate-300 hover:bg-gray-200 dark:hover:bg-slate-800 xl:gap-8"
               style={{ gridTemplateColumns: "1fr 28rem" }}
             >
               {/* <div className="w-20 aspect-video rounded" style={{  }} /> */}
@@ -83,25 +84,30 @@ const PersonalSites: React.FC<Props> = ({ showGuidingLines }) => {
                     {site.title}
                   </h4>
                   <span className="hidden w-5 border border-gray-400 dark:border-gray-500 sm:inline-block" />
-                  <span className="text-blue-500 hover:text-blue-600 active:text-blue-800 dark:text-blue-400 dark:hover:text-blue-500 dark:active:text-blue-700">
+                  <a
+                    href={site.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-500 after:absolute after:inset-0 hover:text-blue-600 active:text-blue-800 dark:text-blue-400 dark:hover:text-blue-500 dark:active:text-blue-700"
+                  >
                     {site.url.replace(/https?:\/\//, "").replace(/\/$/, "")}
-                  </span>
+                  </a>
                 </div>
                 <p className="xl:line-clamp-3">
-                  {site.description} {/* Button to Twitter, if exists */}
+                  {site.description} {/* Link to Twitter, if exists */}
                   {site.twitter ? (
-                    <button
-                      className="mt-2 text-blue-500 hover:underline"
-                      onClick={() =>
-                        window.open(`https://twitter.com/${site.twitter}`)
-                      }
+                    <a
+                      href={`https://twitter.com/${site.twitter}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="relative z-10 mt-2 text-blue-500 hover:underline"
                     >
                       @{site.twitter}
-                    </button>
+                    </a>
                   ) : null}
                 </p>
               </div>
-            </a>
+            </div>
           ))}
         </div>
       </section>

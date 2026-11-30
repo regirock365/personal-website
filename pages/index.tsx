@@ -1,6 +1,5 @@
 import { Menu, Transition } from "@headlessui/react";
 import { Github, Instagram, Pinterest } from "@styled-icons/fa-brands";
-import { GetServerSideProps } from "next";
 import { useEffect, useState } from "react";
 import {
   DesktopComputer,
@@ -8,40 +7,16 @@ import {
   Moon,
   Sun,
 } from "styled-icons/heroicons-solid";
-import { createApi, OrderBy } from "unsplash-js";
-import { Basic } from "unsplash-js/dist/methods/photos/types";
 import Credits from "../components/Credits";
 import GuidingLines from "../components/GuidingLines";
 import Videos from "../components/Videos";
 import useLocalStorageState from "../hooks/useLocalStorageState";
 import { classNames } from "../lib/util";
 
-const unsplash = createApi({
-  accessKey: process.env.UNSPLASH_ACCESS_KEY,
-  //...other fetch options
-});
-
-interface Props {
-  photos: Basic[];
-}
-
-export const getServerSideProps: GetServerSideProps<Props> = async (
-  context,
-) => {
-  const response = await unsplash.users.getPhotos({
-    username: "regirock365",
-    orderBy: OrderBy.POPULAR,
-    perPage: 6,
-  });
-
-  const photos = response.response.results;
-
-  return {
-    props: {
-      photos,
-    },
-  };
-};
+// The Unsplash section is disabled, so this page no longer fetches photos and
+// is rendered statically. To bring it back, add a getStaticProps (with
+// `revalidate`) that fetches from unsplash-js and handles errors, then pass
+// `photos` to <Unsplash />.
 
 const webPresence = [
   {
@@ -179,7 +154,7 @@ const projects = [
   // },
 ];
 
-const Home: React.FC<Props> = ({ photos }) => {
+const Home: React.FC = () => {
   const [showLight, setShowLight] = useState(false);
   const [lightOn, setLightOn] = useState(false);
   const [theme, setTheme] = useLocalStorageState("theme", "system");
@@ -367,7 +342,7 @@ const Home: React.FC<Props> = ({ photos }) => {
       </div>
       <div className="sticky pb-16">
         <header className="flex items-center">
-          <div className="to m-3 rounded-full bg-red-500 bg-gradient-to-tr from-yellow-500 via-amber-500 p-1 md:m-6">
+          <div className="m-3 rounded-full bg-red-500 bg-gradient-to-tr from-yellow-500 via-amber-500 p-1 md:m-6">
             <div
               className="h-24 w-24 rounded-full bg-center shadow-lg md:h-32 md:w-32"
               style={{
@@ -422,7 +397,7 @@ const Home: React.FC<Props> = ({ photos }) => {
                 </div>
 
                 <div className="flex items-center gap-1">
-                  <span className="bg-gray-300/300 h-4 w-4 rounded-full bg-amber-300/50" />
+                  <span className="h-4 w-4 rounded-full bg-amber-300/50" />
                   <span className="text-sm text-gray-600 dark:text-slate-300">
                     Minor
                   </span>
@@ -456,7 +431,7 @@ const Home: React.FC<Props> = ({ photos }) => {
                     className={classNames(
                       "mr-3 h-32 w-full rounded-lg bg-cover bg-center shadow-lg md:mr-6 md:h-24 md:w-32",
                       project.soon
-                        ? "to animate-pulse cursor-wait bg-red-500 bg-gradient-to-tr from-yellow-500 via-amber-500"
+                        ? "animate-pulse cursor-wait bg-red-500 bg-gradient-to-tr from-yellow-500 via-amber-500"
                         : "",
                     )}
                     style={

@@ -19,7 +19,7 @@ const FlexZone: React.FC<Props> = ({ showGuidingLines }) => {
           </span>
         </div>
         <div
-          className="xl:gridfff xl:space-y-0sda block max-w-7xl gap-3 space-y-4 pb-3"
+          className="block max-w-7xl gap-3 space-y-4 pb-3"
           style={{ gridTemplateColumns: "repeat(2, minmax(300px, 1fr))" }}
         ></div>
       </section>

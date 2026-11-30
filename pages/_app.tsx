@@ -1,6 +1,6 @@
 import * as Fathom from "fathom-client";
 import type { AppProps /*, AppContext */ } from "next/app";
-import { useRouter } from "next/dist/client/router";
+import { useRouter } from "next/router";
 import { useEffect } from "react";
 import Page from "../components/Page";
 import "../public/global.css";
